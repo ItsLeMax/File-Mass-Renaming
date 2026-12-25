@@ -14,7 +14,7 @@ Renames all files of a folder by replacing repeating patterns with desired text\
 
 ## Setup
 
-1. Download the source code by clicking on `<> Code` & `Download ZIP` and extract its content.\
-![download](https://github.com/ItsLeMax/File-Mass-Renaming/assets/80857459/847b4ed1-b820-4479-8a0b-a48bcfe55108)
+1. Download the source code [here](https://github.com/ItsLeMax/File-Mass-Renaming/releases/latest) inside the `Assets` dropdown by clicking on `Source code (zip)` (or else as preferred) and extract its content.\
+<img width="259" height="112" alt="download" src="https://github.com/user-attachments/assets/658a8556-c37d-40b7-aedb-5d1e0f8ec60a" /><br>
 2. Run the batch files of the desired function and enter the required information.\
 ![1 0 0-scripts](https://github.com/user-attachments/assets/dd843869-b66b-4fbe-b8b5-a9ae9183f0f9)
