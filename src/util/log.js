@@ -1,5 +1,3 @@
-const { COLORS } = require("../config/config.js");
-
 module.exports = {
 
     /**
@@ -9,7 +7,7 @@ module.exports = {
      * @since 1.1.2
      */
     error(message) {
-        console.log(COLORS.error, message, COLORS.reset);
+        console.log("\x1b[41m" + "[ERROR]" + "\x1b[0m" + " " + message);
     },
 
     /**
@@ -19,7 +17,7 @@ module.exports = {
      * @since 1.1.2
      */
     warn(message) {
-        console.log(COLORS.warning, message, COLORS.reset);
+        console.log("\x1b[43m" + "\x1b[30m" + "[WARNING]" + "\x1b[0m" + " " + message);
     },
 
     /**
@@ -29,7 +27,7 @@ module.exports = {
      * @since 1.1.2
      */
     success(message) {
-        console.log(COLORS.success, message, COLORS.reset);
+        console.log("\x1b[42m" + "[SUCCESS]" + "\x1b[0m" + " " + message);
     }
 
 };

@@ -1,7 +1,7 @@
 const readline = require("readline");
 const fs = require("fs");
 const { RECENTS_PATH, ARCHIVE_PATH } = require("./config/config.js");
-const logger = require("./util/logger.js");
+const log = require("./util/log.js");
 
 try {
 
@@ -13,27 +13,27 @@ try {
     // Human error handling
 
     if (!fs.existsSync(startPath)) {
-        logger.error("The entered path does not exist. | Der angegebene Pfad existiert nicht.");
+        log.error("The entered path does not exist. | Der angegebene Pfad existiert nicht.");
         return;
     }
 
     if (!toReplace) {
-        logger.error("You did not enter a RegEx. | Du hast keine RegEx angegeben.");
+        log.error("You did not enter a RegEx. | Du hast keine RegEx angegeben.");
         return;
     }
 
     // Loop through files and log every planned rename
 
-    logger.warn("The following files will be renamed: | Folgende Dateien werden umbenannt:");
+    log.warn("The following files will be renamed: | Folgende Dateien werden umbenannt:");
 
     let fileCount = 0;
     loopThroughFiles(startPath, ({ originalName, newName }) => {
 
-        logger.warn(`${originalName} -> ${newName}`);
+        log.warn(`${originalName} -> ${newName}`);
         fileCount++;
 
         if (fileCount == 50) {
-            logger.warn("[...]");
+            log.warn("[...]");
             return true;
         }
 
@@ -51,7 +51,7 @@ try {
         // Case of cancellation
 
         if (answer.trim() != "1") {
-            logger.error("Input aborted. | Die Eingabe wurde abgebrochen.");
+            log.error("Input aborted. | Die Eingabe wurde abgebrochen.");
             return;
         }
 
@@ -89,7 +89,7 @@ try {
             const duplicate = fs.existsSync(pathOfNewFile);
 
             if (duplicate) {
-                logger.error("Skip duplicate: | Überspringe Duplikat: " + pathOfNewFile);
+                log.error("Skip duplicate: | Überspringe Duplikat: " + pathOfNewFile);
                 return;
             }
 
@@ -112,11 +112,11 @@ try {
 
             // Logging
 
-            logger.success(`${originalName} -> ${newName}`);
+            log.success(`${originalName} -> ${newName}`);
 
         });
 
-        logger.success("Renamed all files successfully. | Dateien wurden allesamt erfolgreich umbenannt.");
+        log.success("Renamed all files successfully. | Dateien wurden allesamt erfolgreich umbenannt.");
         readLine.close();
 
     });
@@ -164,5 +164,5 @@ try {
     }
 
 } catch (error) {
-    logger.error("An error occured: | Ein Fehler ist aufgetreten:" + "\n" + error);
+    log.error("An error occured: | Ein Fehler ist aufgetreten:" + "\n" + error);
 }
